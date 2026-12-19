@@ -1,4 +1,6 @@
-/* Default theme */
+/* ==========================================================================
+   1. THEME VARIABLES & TOKENS
+   ========================================================================== */
 :root {
   --bg: #f4f3ef;
   --text: #15191f;
@@ -6,24 +8,22 @@
   --htext: #f28c28;
   --surface: #ffffff;
   --surface-subtle: #f1f5f9;
-  --radius: 12px;
   --accent: #2563eb;
   --accent-hover: #1d4ed8;
   --accent-soft: #eff6ff;
   --border: #e2e8f0;
+  --radius: 12px;
+  --radius-sm: 8px;
   --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
   --shadow-hover: 0 8px 24px rgba(15, 23, 42, 0.08);
 }
 
-/* Dark theme */
 [data-theme="dark"] {
   --bg: #15191f;
   --text: #f4f3ef;
   --text-muted: #94a3b8;
-  --htext: #f28c28;
   --surface: #242b35;
   --surface-subtle: #1e242d;
-  --radius: 12px;
   --accent: #3b82f6;
   --accent-hover: #2563eb;
   --accent-soft: rgba(59, 130, 246, 0.16);
@@ -32,6 +32,9 @@
   --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.38);
 }
 
+/* ==========================================================================
+   2. RESET & BASE STYLES
+   ========================================================================== */
 *,
 *::before,
 *::after {
@@ -53,92 +56,17 @@ a {
   text-decoration: none;
 }
 
-/* Navigation */
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-  box-shadow: var(--shadow);
-}
-
-.nav-inner {
+/* ==========================================================================
+   3. LAYOUT & CONTAINERS
+   ========================================================================== */
+.nav-inner,
+.container,
+footer.site-footer {
   max-width: 980px;
-  margin: 0 auto;
-  padding: 14px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
+  margin-inline: auto;
 }
 
-.brand {
-  font-weight: 700;
-  font-size: 1.05rem;
-  letter-spacing: -0.01em;
-  color: var(--text);
-}
-
-.brand span {
-  color: var(--accent);
-}
-
-nav.main-nav {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-nav.main-nav a {
-  padding: 7px 12px;
-  border-radius: 8px;
-  font-size: 0.92rem;
-  font-weight: 500;
-  color: var(--text-muted);
-  transition: background 0.15s ease, color 0.15s ease;
-}
-
-nav.main-nav a:hover {
-  background: var(--surface-subtle);
-  color: var(--text);
-}
-
-nav.main-nav a.nav-cta {
-  background: var(--accent);
-  color: #ffffff;
-  font-weight: 600;
-}
-
-nav.main-nav a.nav-cta:hover {
-  background: var(--accent-hover);
-  color: #ffffff;
-}
-
-.theme-control {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  border-radius: 8px;
-  background: var(--surface-subtle);
-  border: 1px solid var(--border);
-  font-size: 0.85rem;
-  color: var(--text-muted);
-}
-
-.theme-switch {
-  cursor: pointer;
-  font-weight: 500;
-  color: var(--text);
-}
-
-/* Main Layout */
 .container {
-  max-width: 980px;
-  margin: 0 auto;
   padding: 48px 20px 64px;
 }
 
@@ -146,31 +74,9 @@ nav.main-nav a.nav-cta:hover {
   max-width: 900px;
 }
 
-/* Cards & Sections */
-.hero-card,
-.content-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 32px;
-  box-shadow: var(--shadow);
-  margin-bottom: 24px;
-}
-
-.eyebrow,
-.badge {
-  display: inline-block;
-  font-size: 0.78rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--accent);
-  background: var(--accent-soft);
-  padding: 4px 10px;
-  border-radius: 999px;
-  margin-bottom: 12px;
-}
-
+/* ==========================================================================
+   4. TYPOGRAPHY & REUSABLE TEXT UTILITIES
+   ========================================================================== */
 h1, h2, h3 {
   margin: 0;
   letter-spacing: -0.02em;
@@ -206,7 +112,102 @@ h1 {
   margin-top: 14px;
 }
 
-/* Page Header */
+.eyebrow,
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+/* ==========================================================================
+   5. HEADER, NAVIGATION & THEME SWITCHER
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.nav-inner {
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.brand span {
+  color: var(--accent);
+}
+
+nav.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+nav.main-nav a {
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+nav.main-nav a:hover {
+  background: var(--surface-subtle);
+  color: var(--text);
+}
+
+nav.main-nav a.nav-cta {
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+nav.main-nav a.nav-cta:hover {
+  background: var(--accent-hover);
+}
+
+.theme-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.theme-switch {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* Page Header & Anchor Pills */
 header.page-header {
   margin-bottom: 32px;
   padding-bottom: 24px;
@@ -222,7 +223,6 @@ header.page-header {
   margin-bottom: 8px;
 }
 
-/* Sub-navigation / Anchor Pills */
 .sub-nav {
   display: flex;
   flex-wrap: wrap;
@@ -230,9 +230,11 @@ header.page-header {
   margin-bottom: 28px;
 }
 
-.sub-nav a {
+/* Shared Pill Navigation Styling (Sub-nav & Footer) */
+.sub-nav a,
+.footer-pill {
   padding: 7px 14px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: var(--surface);
   border: 1px solid var(--border);
   font-size: 0.9rem;
@@ -241,13 +243,35 @@ header.page-header {
   transition: all 0.15s ease;
 }
 
-.sub-nav a:hover {
+.sub-nav a:hover,
+.footer-pill:hover {
   border-color: var(--accent);
   color: var(--accent);
   background: var(--accent-soft);
 }
 
-/* Highlights Grid */
+/* ==========================================================================
+   6. CARDS & CONTENT BLOCKS
+   ========================================================================== */
+/* Shared Surface Card Base */
+.hero-card,
+.content-card,
+.stat-card,
+.philosophy-card,
+ol.script-list > li {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.hero-card,
+.content-card {
+  padding: 32px;
+  margin-bottom: 24px;
+}
+
+/* Highlights / Stat Grid */
 .highlights {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -256,11 +280,7 @@ header.page-header {
 }
 
 .stat-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
   padding: 20px;
-  box-shadow: var(--shadow);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -283,12 +303,8 @@ header.page-header {
 
 /* Philosophy / Quote Block */
 .philosophy-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
   border-left: 4px solid var(--accent);
-  border-radius: var(--radius);
   padding: 24px 28px;
-  box-shadow: var(--shadow);
   margin-bottom: 40px;
 }
 
@@ -308,7 +324,9 @@ header.page-header {
   color: var(--text-muted);
 }
 
-/* Media Embeds & Images */
+/* ==========================================================================
+   7. MEDIA, EMBEDS & IMAGES
+   ========================================================================== */
 .media-block {
   margin: 18px 0 24px;
 }
@@ -317,7 +335,6 @@ header.page-header {
   font-size: 1.08rem;
   font-weight: 600;
   margin-bottom: 10px;
-  color: var(--text);
 }
 
 .video-frame {
@@ -353,7 +370,7 @@ header.page-header {
   width: 100%;
   min-height: 480px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   display: block;
 }
 
@@ -361,15 +378,16 @@ header.page-header {
 .showcase-image {
   display: block;
   width: 100%;
-  max-width: 100%;
   height: auto;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   margin: 16px 0 18px;
   background: var(--surface-subtle);
 }
 
-/* Styled Lists & Step Breakdowns */
+/* ==========================================================================
+   8. LISTS & STEP BREAKDOWNS
+   ========================================================================== */
 .styled-list {
   margin: 12px 0 0;
   padding-left: 20px;
@@ -390,7 +408,7 @@ header.page-header {
   background: var(--surface-subtle);
   border: 1px solid var(--border);
   border-left: 3px solid var(--accent);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   padding: 14px 16px;
   color: var(--text-muted);
   font-size: 0.96rem;
@@ -400,7 +418,9 @@ header.page-header {
   color: var(--text);
 }
 
-/* Script Accordion List (dynamo.html) */
+/* ==========================================================================
+   9. SCRIPT ACCORDION (dynamo.html)
+   ========================================================================== */
 ol.script-list {
   list-style: none;
   counter-reset: script-counter;
@@ -412,10 +432,6 @@ ol.script-list {
 
 ol.script-list > li {
   counter-increment: script-counter;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
   transition: box-shadow 0.2s ease, border-color 0.2s ease;
   overflow: hidden;
 }
@@ -464,10 +480,8 @@ details > summary::-webkit-details-marker {
 }
 
 .script-title-group h3 {
-  margin: 0;
   font-size: 1.12rem;
   font-weight: 600;
-  color: var(--text);
   text-transform: capitalize;
 }
 
@@ -503,7 +517,9 @@ details[open] > summary .chevron {
   font-size: 0.96rem;
 }
 
-/* Buttons & Links */
+/* ==========================================================================
+   10. BUTTONS & INTERACTIVE LINKS
+   ========================================================================== */
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -519,8 +535,7 @@ details[open] > summary .chevron {
   padding: 9px 16px;
   font-size: 0.9rem;
   font-weight: 600;
-  text-decoration: none;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text);
@@ -544,17 +559,6 @@ details[open] > summary .chevron {
   border-color: var(--accent-hover);
 }
 
-.detail-link {
-  font-size: 0.92rem;
-  font-weight: 500;
-  color: var(--accent);
-  text-decoration: none;
-}
-
-.detail-link:hover {
-  text-decoration: underline;
-}
-
 .ref-links {
   display: flex;
   flex-direction: column;
@@ -562,19 +566,29 @@ details[open] > summary .chevron {
   margin-top: 12px;
 }
 
-.ref-links a {
-  color: var(--accent);
+/* Shared Inline Accent Links */
+.detail-link,
+.ref-links a,
+.contact-row a {
   font-weight: 500;
+  color: var(--accent);
 }
 
-.ref-links a:hover {
+.detail-link {
+  font-size: 0.92rem;
+}
+
+.detail-link:hover,
+.ref-links a:hover,
+.contact-row a:hover {
   text-decoration: underline;
 }
 
-/* Footer */
+/* ==========================================================================
+   11. FOOTER
+   ========================================================================== */
 footer.site-footer {
-  max-width: 980px;
-  margin: 48px auto 0;
+  margin-top: 48px;
   padding: 32px 20px 44px;
   border-top: 1px solid var(--border);
   display: flex;
@@ -586,49 +600,25 @@ footer.site-footer {
   font-size: 0.92rem;
 }
 
-.footer-links {
+.footer-links,
+.contact-row {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
+}
+
+.footer-links {
   gap: 10px;
 }
 
-.footer-pill {
-  padding: 7px 14px;
-  border-radius: 8px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: var(--text-muted);
-  transition: all 0.15s ease;
-}
-
-.footer-pill:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: var(--accent-soft);
-}
-
 .contact-row {
-  display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  justify-content: center;
   gap: 12px;
-  font-size: 0.92rem;
-  color: var(--text-muted);
 }
 
-.contact-row a {
-  font-weight: 500;
-  color: var(--accent);
-}
-
-.contact-row a:hover {
-  text-decoration: underline;
-}
-
+/* ==========================================================================
+   12. RESPONSIVE OVERRIDES
+   ========================================================================== */
 @media (max-width: 600px) {
   .hero-card,
   .content-card,
