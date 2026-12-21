@@ -3,6 +3,7 @@
    ========================================================================== */
 :root {
   --bg: #f4f3ef;
+  --3d: darkgrey;
   --text: #15191f;
   --text-muted: #475569;
   --htext: #f28c28;
@@ -20,6 +21,7 @@
 
 [data-theme="dark"] {
   --bg: #15191f;
+  --3d: darkgrey;
   --text: #f4f3ef;
   --text-muted: #94a3b8;
   --surface: #242b35;
@@ -331,9 +333,15 @@ ol.script-list > li {
   margin: 18px 0 24px;
 }
 
-model-viewer{
-background-color: #202020;
+.viewer{
+  background:var(--3d);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
 }
+
 
 .media-block h3 {
   font-size: 1.08rem;
