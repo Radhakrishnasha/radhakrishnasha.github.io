@@ -34,8 +34,9 @@
     <section class="content-card">
       <p class="body-copy">
         The provided Dynamo script is designed to automate the process of creating, configuring, and assigning a view filter with graphic overrides in Autodesk Revit. Instead of manually setting up filters and visibility rules in view properties, this script extracts element data, builds filter rules based on parameters (such as area values), sets up custom graphic styling (like colors), and applies them directly to a target Revit view.
-      </p>
-
+      </p></section>
+<iframe class="video-frame" src="https://www.youtube.com/embed/BXBqCbayJ2k?si=38Eh2HFSvj9cigzC" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<section class="content-card"><p class="body-copy">
       <img class="showcase-image" src="assign filter to a view.png" alt="Dynamo graph for creating and assigning a filter to a view">
 
       <div class="actions">
@@ -44,7 +45,7 @@
       </div>
 
       <div class="step-list">
-        <div class="step-item">
+        <div class="step-item"><p>
           <strong>1. Element Data Extraction (Left)</strong><br>
           Model Element Selection: The workflow begins by selecting a specific model element from the Revit project using the <code>Select Model Element</code> node.<br>
           Category and Parameter Retrieval: An <code>Element.GetCategory</code> node extracts the element's category, while parameter nodes query specific properties (such as "Area") to be used in the filter logic.<br>
@@ -71,16 +72,18 @@
           View Assignment: A targeted Revit view (e.g., an architectural floor plan) is selected using the <code>Views</code> node.<br>
           Final Override Execution: List manipulation nodes bundle the filter and graphic override settings together, and the <code>View.SetFilterOverrides</code> node applies the filter and its visual rules to the designated view.
         </div>
-      </div>
+
+<div class="step-item">
+          <strong>Practical application</strong><br>
+          Standardise view graphics and automate repetitive view filter configuration across revit project.
+        </div>
+
+      </div></p>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="footer-links">
-      <a class="footer-pill" href="index.html">Home</a>
-      <a class="footer-pill" href="dynamo.html">Dynamo</a>
-    </div>
-    <div class="contact-row">
+        <div class="contact-row">
       <a href="mailto:radhakrishnasha@gmail.com">mail</a>
       <span>&bull;</span>
       <a href="http://www.linkedin.com/in/radha-krishna-sha-9a66b524b" target="_blank" rel="noopener noreferrer">Linkedin</a>
